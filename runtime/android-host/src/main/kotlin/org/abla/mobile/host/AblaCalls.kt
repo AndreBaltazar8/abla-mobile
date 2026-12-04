@@ -29,4 +29,12 @@ object AblaCalls {
 
     // A link for the app with no screen, as for a call answered from a car.
     fun openUrl(context: Context, url: String) = NativeBridge.openUrl(context, url)
+
+    // What the app keeps in secure storage, for a part of it with no screen of the app's
+    // (a car's): null when it isn't there or can't be read.
+    fun stored(context: Context, key: String): String? = try {
+        SecureStore.get(context.applicationContext, key)
+    } catch (_: Exception) {
+        null
+    }
 }
